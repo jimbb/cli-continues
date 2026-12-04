@@ -16,6 +16,7 @@ export async function resumeCommand(
   options: {
     in?: string;
     reference?: boolean;
+    inline?: boolean;
     tui?: boolean;
     noTui?: boolean;
     preset?: string;
@@ -65,12 +66,13 @@ export async function resumeCommand(
       process.exitCode = 1;
       return;
     }
-    const mode = options.reference ? ('reference' as const) : ('inline' as const);
+    const mode = options.reference && !options.inline ? ('reference' as const) : ('inline' as const);
     const contextOptions = {
       preset: options.preset,
       configPath: options.configPath,
       chain: options.chain,
       debugPrompt: options.debugPrompt,
+      inline: options.inline,
     };
 
     if (options.debugPrompt && !target) {

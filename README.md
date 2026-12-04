@@ -111,6 +111,10 @@ To always launch a tool with extra flags (native resume and handoffs alike), set
 
 `--debug-prompt` is for handoff inspection and testing. It writes the handoff file as usual, then prints the exact prompt that would be passed to the target agent and exits without launching it.
 
+### Ovis / herdr-core
+
+Ovis starts a non-interactive handoff in the session folder with `CONTINUES_OVIS=1 continues resume <session-id> --in <tool> --no-tui [-- <extra target args>]`. Cross-tool handoffs reference the written `.continues-handoff-*.md` file so Ovis keeps the first chat message short. Add `--inline` to send the full context instead. Arguments after `--` are forwarded to the target CLI.
+
 ### Scripting & CI
 
 ```bash
