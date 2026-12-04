@@ -23,6 +23,7 @@ import { checkSingleToolAutoResume, selectTargetTool, selectWithBack, showForwar
 export async function interactivePick(
   options: {
     source?: string;
+    tui?: boolean;
     noTui?: boolean;
     rebuild?: boolean;
     all?: boolean;
@@ -35,7 +36,7 @@ export async function interactivePick(
 ): Promise<void> {
   try {
     // If not TTY or --no-tui, fall back to list
-    if (!context.isTTY || options.noTui) {
+    if (!context.isTTY || options.tui === false || options.noTui === true) {
       console.log(chalk.yellow('Interactive mode requires a TTY. Use "continues list" instead.'));
       process.exitCode = 1;
       return;

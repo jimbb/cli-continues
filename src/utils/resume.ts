@@ -15,6 +15,7 @@ import {
 } from './forward-flags.js';
 import { extractContext, saveContext } from './index.js';
 import { getSourceLabels, safePath } from './markdown.js';
+import { isOvisPane, labelOvisTab } from './ovis.js';
 import { IS_WINDOWS, WHICH_CMD } from './platform.js';
 
 export interface HandoffContextOptions {
@@ -22,6 +23,7 @@ export interface HandoffContextOptions {
   configPath?: string;
   chain?: boolean;
   debugPrompt?: boolean;
+  inline?: boolean;
 }
 
 /**
@@ -188,6 +190,7 @@ export async function crossToolResume(
 
   const context = await extractContext(session, resolveHandoffConfig(contextOptions));
   const cwd = launchCwd(session);
+  const ovis = await isOvisPane();
 
   // Always save handoff file to project directory (for sandboxed tools like Gemini)
   const localPath = path.join(cwd, handoffFileName(session));
@@ -210,11 +213,16 @@ export async function crossToolResume(
   }
 
   // Build prompt based on mode
+  const effectiveMode = contextOptions?.inline ? 'inline' : ovis ? 'reference' : mode;
   const prompt = IS_WINDOWS
     ? buildWindowsSafePrompt(session)
-    : mode === 'inline'
+    : effectiveMode === 'inline'
       ? buildInlinePrompt(context, session)
-      : buildReferencePrompt(session);
+      : ovis
+        ? buildOvisReferencePrompt(session)
+        : buildReferencePrompt(session);
+
+  if (ovis) await labelOvisTab(session);
 
   if (contextOptions?.debugPrompt) {
     console.log(prompt);
@@ -267,6 +275,10 @@ function buildReferencePrompt(session: UnifiedSession): string {
   ]
     .filter(Boolean)
     .join('\n');
+}
+
+function buildOvisReferencePrompt(session: UnifiedSession): string {
+  return `Continue the ${getSourceLabels()[session.source] || session.source} session by reading ${handoffFileName(session)} in the current directory.`;
 }
 
 /**
