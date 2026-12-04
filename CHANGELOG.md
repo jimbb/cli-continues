@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-04
+
+### Added
+
+- **Ovis / herdr-core handoffs** — cross-tool resumes launched from an Ovis tab
+  now write the handoff file and send a short file-reference prompt by default,
+  set the tab label to the handed-off session summary, and accept `--inline`
+  when the full context should be sent in the first message. Ovis can be
+  detected explicitly with `CONTINUES_OVIS` or from the current herdr-core
+  terminal labels. Arguments after `--` continue to pass through to the target
+  CLI.
+
+### Fixed
+
+- **`--no-tui` resume mode** — Commander’s `options.tui === false` is now
+  honored, so non-interactive resumes go straight to native resume or the
+  requested cross-tool handoff without opening the target picker.
+
 ## [4.6.0] - 2026-11-25
 
 ### Added
