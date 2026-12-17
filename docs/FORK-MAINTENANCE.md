@@ -47,7 +47,7 @@ These are the open PRs visible on the original repository during the 2026-10-03 
 | [73](https://github.com/yigitkonur/cli-continues/pull/73) | Antigravity CLI SQLite sessions | **Adopt after validation** | Potentially useful, but the review identified missing CLI fixture coverage. Add fixtures and verify read-only SQLite access and `agy --conversation` before carrying. |
 | [70](https://github.com/yigitkonur/cli-continues/pull/70) | VS Code Copilot and Mistral Vibe | **Adopt after validation** | Two new parsers in one batch. Split or independently validate storage paths, schema drift, and native resume commands. |
 
-Fork-originated upstream PRs: [93](https://github.com/yigitkonur/cli-continues/pull/93), the deleted-session-folder `ENOENT … chdir` fix shipped in v4.6.0. The DeepSeek Harness (`dsh`) parser is fork-only for now.
+Fork-originated upstream PRs: [93](https://github.com/yigitkonur/cli-continues/pull/93) (deleted-session-folder `ENOENT … chdir` fix shipped in v4.6.0), [94](https://github.com/yigitkonur/cli-continues/pull/94) (honor Commander `--no-tui`, shipped in v4.7.0), and [95](https://github.com/yigitkonur/cli-continues/pull/95) (stop injecting deprecated Codex `-c` defaults that fail on Codex CLI 0.178+, shipped in v4.7.1). The DeepSeek Harness (`dsh`) parser is fork-only for now.
 
 ## Closed or historical upstream PRs
 

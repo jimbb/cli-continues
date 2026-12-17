@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.7.1] - 2026-12-17
+
+### Fixed
+
+- **Codex CLI 0.178+ handoff startup failure** — stopped injecting hardcoded
+  deprecated `-c` defaults (`model_reasoning_effort="high"`,
+  `model_reasoning_summary="detailed"`, and
+  `model_supports_reasoning_summaries=true`) when launching Codex. Codex CLI
+  0.178+ exits with code 1 on unknown `-c` key
+  `model_supports_reasoning_summaries` and deprecates `-c` in favor of
+  `~/.codex/config.toml`. Cross-tool handoffs into Codex now respect the user's
+  `config.toml` while preserving explicitly forwarded `-c`/`--config` flags
+  (upstream PR #95).
+
 ## [4.7.0] - 2026-12-04
 
 ### Added
